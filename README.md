@@ -81,7 +81,7 @@ npm run typecheck
 
 消息字段：`id`、`session_id`、`kind`（`member` / `kb_answer` / `butler_reply` / `system` / `draft_pending`）、`content`、`created_at`（毫秒或 ISO 字符串）、`citations[{faq_id,title}]`、`review_status`（`reviewed` / `pending_review`）、`reply_to`。
 
-错误约定：`429` → `RATE_LIMITED`（前端提示「发送太频繁，请稍后再试」）；其余非 2xx 统一 `ApiError`，前端保留输入并允许重试。请求头 `Authorization: Bearer <登录凭据>` 由 `getToken()` 注入，凭据只从运行时登录态读取，不落盘。
+错误约定：`429` → `RATE_LIMITED`（前端提示「发送太频繁，请稍后再试」）；其余非 2xx 统一 `ApiError`，前端保留输入并允许重试。请求头 `Authorization: Bearer <登录凭据>` 由 `getAuth()` 注入，凭据只从运行时登录态读取，不落盘。
 
 待其他工单接入的桩：FAQ 详情数据（`pages/faq/detail`，建议 `GET /api/v1/mini/faq/{id}`）、转人工工单（`pages/support/handoff`，建议 `POST /api/v1/mini/butler/handoff`）。
 

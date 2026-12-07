@@ -16,7 +16,7 @@ import type {
 export interface HttpApiOptions {
   baseUrl: string;
   timeoutMs?: number;
-  getToken?: () => string;
+  getAuth?: () => string;
 }
 
 interface RawResponse<T> {
@@ -33,7 +33,7 @@ function request<T>(url: string, method: "GET" | "POST", data?: unknown, options
       timeout: options?.timeoutMs || 10000,
       header: {
         "content-type": "application/json",
-        ...(options?.getToken ? { authorization: `Bearer ${options.getToken()}` } : {})
+        ...(options?.getAuth ? { authorization: `Bearer ${options.getAuth()}` } : {})
       },
       success(res) {
         resolve({ statusCode: res.statusCode, data: res.data as T });
