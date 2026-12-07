@@ -47,6 +47,7 @@
         wx:key="faq_id"
         class="citation"
         data-faq="{{item.faq_id}}"
+        data-knowledge="{{item.knowledge_id}}"
         data-title="{{item.title}}"
         bindtap="onCitationTap"
       >

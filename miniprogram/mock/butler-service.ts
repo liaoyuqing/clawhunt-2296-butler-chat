@@ -107,8 +107,8 @@ function seedMessages(session: MockSession, demo: string): ChatMessage[] {
       content: "下周三「产业资源开放日」还有 12 个名额，会员企业可免费报名 2 人。活动地点在 A 座 3 层路演厅，签到后凭会员码入场。",
       created_at: base - 8 * minute,
       citations: [
-        { faq_id: "faq_open_day_quota", title: "会员开放日名额与报名规则" },
-        { faq_id: "faq_open_day_venue", title: "开放日场地与入场方式" }
+        { faq_id: "faq_open_day_quota", knowledge_id: "kb_open_day_quota", title: "会员开放日名额与报名规则" },
+        { faq_id: "faq_open_day_venue", knowledge_id: "kb_open_day_venue", title: "开放日场地与入场方式" }
       ],
       review_status: "none"
     });
@@ -164,6 +164,17 @@ function buildReply(session: MockSession, content: string, clientMsgId: string):
     replies.push({
       id: messageId(session),
       session_id: session.id,
+      kind: "system",
+      content: "问题已转交管家团队，审核通过后会在这里回复你。",
+      created_at: base + 1500,
+      system_level: "info",
+      visible_to_member: true,
+      reply_to: clientMsgId,
+      origin: "server"
+    });
+    replies.push({
+      id: messageId(session),
+      session_id: session.id,
       kind: "draft_pending",
       content: "AI 草稿待人工确认，管家团队审核后会在这里回复你。",
       created_at: base + REPLY_DELAY_MS,
@@ -188,7 +199,7 @@ function buildReply(session: MockSession, content: string, clientMsgId: string):
       kind: "kb_answer",
       content: "已为你查到相关信息：会员企业可在「我的报名」中查看报名记录，活动开始前 24 小时可取消；如需带同事参加，请在报名时填写随行人数。",
       created_at: base + REPLY_DELAY_MS,
-      citations: [{ faq_id: "faq_registration_cancel", title: "报名与取消规则" }],
+      citations: [{ faq_id: "faq_registration_cancel", knowledge_id: "kb_registration_cancel", title: "报名与取消规则" }],
       review_status: "none",
       reply_to: clientMsgId,
       origin: "server"

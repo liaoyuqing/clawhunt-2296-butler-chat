@@ -19,6 +19,7 @@ const FAQ_DETAIL: Record<string, { title: string; body: string; updated: string 
 Page({
   data: {
     faqId: "",
+    knowledgeId: "",
     title: "FAQ 详情",
     body: "",
     updated: "",
@@ -30,6 +31,7 @@ Page({
     const detail = FAQ_DETAIL[faqId];
     this.setData({
       faqId,
+      knowledgeId: query.knowledge_id || "",
       title: detail ? detail.title : "FAQ 详情（示例）",
       body: detail
         ? detail.body

@@ -17,7 +17,7 @@ Component({
     reviewed: false,
     pendingReview: false,
     failed: false,
-    citations: [] as Array<{ faq_id: string; title: string }>
+    citations: [] as Array<{ faq_id: string; knowledge_id?: string; title: string }>
   },
 
   observers: {
@@ -40,9 +40,9 @@ Component({
 
   methods: {
     onCitationTap(event: WechatMiniprogram.TouchEvent) {
-      const dataset = event.currentTarget.dataset as { faq?: string; title?: string };
+      const dataset = event.currentTarget.dataset as { faq?: string; knowledge?: string; title?: string };
       this.triggerEvent("citationtap", {
-        citation: { faq_id: dataset.faq || "", title: dataset.title || "" }
+        citation: { faq_id: dataset.faq || "", knowledge_id: dataset.knowledge || "", title: dataset.title || "" }
       });
     },
 

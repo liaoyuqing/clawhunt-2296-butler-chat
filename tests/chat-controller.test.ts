@@ -214,13 +214,29 @@ describe("轮询生命周期", () => {
 });
 
 describe("引用来源与转人工", () => {
-  it("点击引用来源跳转 FAQ 详情并带上 faq_id", async () => {
+  it("点击引用来源跳转 FAQ 详情并带上 faq_id 与 knowledge_id", async () => {
     const api = new FakeApi();
     const { controller, navigations } = setup(api);
     await controller.init({ entry_page: "home" });
 
-    controller.handleCitation({ faq_id: "faq_open_day_quota", title: "名额规则" });
-    expect(navigations[0]).toBe("/pages/faq/detail/index?id=faq_open_day_quota&from=butler");
+    controller.handleCitation({ faq_id: "faq_open_day_quota", knowledge_id: "kb_open_day_quota", title: "名额规则" });
+    expect(navigations[0]).toBe("/pages/faq/detail/index?id=faq_open_day_quota&knowledge_id=kb_open_day_quota&from=butler");
+  });
+
+  it("visible_to_member=false 的审核中消息不进入会员可见列表", async () => {
+    const api = new FakeApi();
+    api.initialPage = {
+      messages: [
+        makeMessage({ id: "m1", created_at: T0 - 3000, kind: "system", content: "欢迎" }),
+        makeMessage({ id: "draft-1", created_at: T0 - 2000, kind: "draft_pending", content: "AI 草稿", visible_to_member: false }),
+        makeMessage({ id: "m2", created_at: T0 - 1000, kind: "kb_answer", content: "可见回复" })
+      ],
+      has_more: false
+    };
+    const { controller } = setup(api);
+    await controller.init({ entry_page: "home" });
+    const ids = controller.getState().messages.map((item) => item.id);
+    expect(ids).toEqual(["m1", "m2"]);
   });
 
   it("转人工跳转携带 source=butler 与 session_id", async () => {

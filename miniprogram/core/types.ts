@@ -11,6 +11,8 @@ export type ReviewStatus = "none" | "pending_review" | "reviewed";
 
 export interface Citation {
   faq_id: string;
+  /** 知识库条目 ID；后端返回时透传给 FAQ 详情页用于埋点与回查。 */
+  knowledge_id?: string;
   title: string;
 }
 
@@ -30,6 +32,8 @@ export interface ChatMessage {
   /** 回复所对应的会员消息 client_msg_id，用于收起 loading 气泡。 */
   reply_to?: string;
   system_level?: "info" | "warning";
+  /** 仅内部审核可见的消息为 false；会员端不渲染（缺省视为可见）。 */
+  visible_to_member?: boolean;
 }
 
 export interface SessionInfo {

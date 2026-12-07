@@ -304,7 +304,10 @@ export class ChatController {
 
   handleCitation(citation: Citation): void {
     if (!citation || !citation.faq_id) return;
-    this.navigator.navigateTo(`/pages/faq/detail/index?id=${encodeURIComponent(citation.faq_id)}&from=butler`);
+    const query = [`id=${encodeURIComponent(citation.faq_id)}`];
+    if (citation.knowledge_id) query.push(`knowledge_id=${encodeURIComponent(citation.knowledge_id)}`);
+    query.push("from=butler");
+    this.navigator.navigateTo(`/pages/faq/detail/index?${query.join("&")}`);
   }
 
   handleHandoff(): void {
@@ -383,6 +386,8 @@ export class ChatController {
     const incoming: ChatMessage[] = [];
     messages.forEach((message) => {
       if (!message || !message.id || existing.has(message.id)) return;
+      // 后端可见性开关：审核中的 AI 草稿可能随消息下发，但只允许会员可见的消息进入列表。
+      if (message.visible_to_member === false) return;
       existing.add(message.id);
       incoming.push({
         ...message,

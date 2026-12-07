@@ -2,7 +2,7 @@
   <view class="faq-card">
     <view class="faq-tag">知识库 · 已审核</view>
     <view class="faq-title">{{title}}</view>
-    <view class="faq-meta">来源：空间知识库{{updated ? ' · 更新于 ' + updated : ''}}</view>
+    <view class="faq-meta">来源：空间知识库{{knowledgeId ? ' · 知识条目 ' + knowledgeId : ''}}{{updated ? ' · 更新于 ' + updated : ''}}</view>
     <view class="faq-body">{{body}}</view>
   </view>
   <view class="faq-tip">

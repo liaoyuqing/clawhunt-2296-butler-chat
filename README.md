@@ -8,7 +8,7 @@
 - 快捷问题：按 `entry_page` 展示 3 条配置化问题（活动详情 / 资源大厅 / 我的报名 / 首页 / 默认组）。
 - 进入参数：`entry_page`、`ctx`、`q`；`q` 只回填输入框，不自动发送。
 - 待复核提示：`draft_pending` 消息展示「待复核」卡片；`review_status=pending_review` 展示「AI 草稿 · 待管家确认」，审核通过后展示「管家团队已审核」。
-- 引用来源：`kb_answer` 的 `citations` 可点击，跳转 `pages/faq/detail/index?id=<faq_id>&from=butler`。
+- 引用来源：`kb_answer` 的 `citations` 可点击，跳转 `pages/faq/detail/index?id=<faq_id>&knowledge_id=<id>&from=butler`。
 - 发送状态：发送后立即出现本地消息与「管家正在查找资料…」loading 气泡；失败可点重试；429 提示「发送太频繁，请稍后再试」并保留输入。
 - 轮询：每 5 秒 `GET messages?after=`；页面隐藏停止，显示恢复；连续轮询满 10 分钟停止自动轮询并切换为下拉手动刷新。
 - 转人工：底部常驻入口，跳转 `pages/support/handoff/index?source=butler&session_id=<id>`。
@@ -30,7 +30,7 @@ miniprogram/
   pages/butler/chat/         # 管家对话页
   pages/faq/detail/          # FAQ 详情桩页（引用跳转目标）
   pages/support/handoff/     # 转人工桩页
-tests/                       # vitest 单测（27 条）
+  tests/                       # vitest 单测（28 条）
 ```
 
 ## 本地运行
@@ -59,14 +59,15 @@ npm test        # vitest run
 npm run typecheck
 ```
 
-实测：`npm test` → 4 个测试文件、27 条用例全部通过（约 6.5s）；`npm run typecheck` 无错误。测试覆盖：
+实测：`npm test` → 4 个测试文件、28 条用例全部通过（约 5s）；`npm run typecheck` 无错误。测试覆盖：
 
 - 5 组快捷问题配置与 entry_page 别名解析；
 - `q` 参数只回填、不触发发送；
 - 发送后的本地乐观消息与 5 秒轮询回复；
 - 页面隐藏停止轮询、显示恢复；连续轮询 120 次（10 分钟）后转手动刷新；
 - 429 限流提示与输入恢复；空内容/超 500 字拦截；
-- 引用跳转 FAQ 详情、转人工 URL 携带 `session_id` 与 `source=butler`；
+- 引用跳转 FAQ 详情携带 `faq_id` + `knowledge_id`、转人工 URL 携带 `session_id` 与 `source=butler`；
+- `visible_to_member=false` 的审核中草稿不进入会话列表；
 - 顶部加载更早消息的游标合并顺序。
 
 ## 接口对接点
@@ -79,7 +80,7 @@ npm run typecheck
 | GET | `/api/v1/mini/butler/messages` | 参数：`session_id`、`after`（轮询）、`before`（历史）、`limit`；返回 `{ messages, has_more }` |
 | POST | `/api/v1/mini/butler/messages` | body：`session_id`、`content`、`client_msg_id`；返回 `{ message_id, client_msg_id, accepted }` |
 
-消息字段：`id`、`session_id`、`kind`（`member` / `kb_answer` / `butler_reply` / `system` / `draft_pending`）、`content`、`created_at`（毫秒或 ISO 字符串）、`citations[{faq_id,title}]`、`review_status`（`reviewed` / `pending_review`）、`reply_to`。
+消息字段：`id`、`session_id`、`kind`（`member` / `kb_answer` / `butler_reply` / `system` / `draft_pending`）、`content`、`created_at`（毫秒或 ISO 字符串）、`citations[{faq_id,knowledge_id,title}]`、`review_status`（`reviewed` / `pending_review`）、`reply_to`、`visible_to_member`（缺省 true；false 表示仅内部审核可见，会员端过滤）。
 
 错误约定：`429` → `RATE_LIMITED`（前端提示「发送太频繁，请稍后再试」）；其余非 2xx 统一 `ApiError`，前端保留输入并允许重试。请求头 `Authorization: Bearer <登录凭据>` 由 `getAuth()` 注入，凭据只从运行时登录态读取，不落盘。
 
@@ -96,10 +97,10 @@ npm run typecheck
 | `screenshots/scene-system.png` | `pages/butler/chat/index?entry_page=home&demo=system` | 居中系统消息 + 橙色「待复核」草稿卡 |
 | `screenshots/entry-resource_hall.png` | `pages/butler/chat/index?entry_page=resource_hall&demo=empty` | 资源大厅入口的 3 条快捷问题 |
 | `screenshots/entry-home.png` | `pages/butler/chat/index?entry_page=home&demo=empty` | 首页入口的 3 条快捷问题 |
-| `screenshots/citation-faq-detail.png` | `pages/faq/detail/index?id=faq_open_day_quota&from=butler` | 点击引用来源后的 FAQ 详情 |
+| `screenshots/citation-faq-detail.png` | `pages/faq/detail/index?id=faq_open_day_quota&from=butler` | 点击引用来源后的 FAQ 详情（`knowledge_id` 为新增可选参数，截图为加参前采集） |
 | `screenshots/handoff-page.png` | `pages/support/handoff/index?source=butler&session_id=<mock id>` | 转人工页展示来源与 session_id |
 
-跳转链路用开发者工具运行时页栈复核：点击引用后栈顶为 `pages/faq/detail/index?id=faq_open_day_quota&from=butler`；转人工后栈顶为 `pages/support/handoff/index?source=butler&session_id=mock_...`。
+跳转链路用开发者工具运行时页栈复核：点击引用后栈顶为 `pages/faq/detail/index?id=faq_open_day_quota&from=butler`（当前版本会追加 `knowledge_id`）；转人工后栈顶为 `pages/support/handoff/index?source=butler&session_id=mock_...`。
 
 ## 验收对照
 

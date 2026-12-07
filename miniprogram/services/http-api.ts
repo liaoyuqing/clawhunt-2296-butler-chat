@@ -62,6 +62,7 @@ function normalizeMessage(raw: Record<string, unknown>): ChatMessage {
     citations: Array.isArray(raw.citations) ? (raw.citations as ChatMessage["citations"]) : [],
     review_status: (raw.review_status as ChatMessage["review_status"]) || "none",
     reply_to: raw.reply_to ? String(raw.reply_to) : undefined,
+    visible_to_member: raw.visible_to_member !== false,
     origin: "server",
     status: "sent"
   };
