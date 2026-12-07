@@ -1,0 +1,59 @@
+<view wx:if="{{isSystem}}" class="row-center">
+  <view class="system-pill {{message.system_level === 'warning' ? 'warn' : ''}}">
+    <t-icon wx:if="{{message.system_level === 'warning'}}" name="error-circle" size="26rpx" color="#b25e00" />
+    <text>{{message.content}}</text>
+  </view>
+</view>
+
+<view wx:elif="{{isDraft}}" class="row-center">
+  <view class="draft-card">
+    <view class="draft-head">
+      <t-icon name="time" size="28rpx" color="#b25e00" />
+      <text>待复核</text>
+    </view>
+    <text class="draft-text">{{message.content}}</text>
+  </view>
+</view>
+
+<view wx:elif="{{isMember}}" class="row row-right">
+  <view class="bubble-col">
+    <view class="bubble bubble-member {{failed ? 'bubble-failed' : ''}}">{{message.content}}</view>
+    <view wx:if="{{message.status === 'sending'}}" class="meta meta-right">发送中…</view>
+    <view wx:if="{{failed}}" class="meta meta-right meta-failed" bindtap="onRetry">
+      <t-icon name="refresh" size="24rpx" color="#d54941" />
+      <text>发送失败，点击重试</text>
+    </view>
+  </view>
+  <view class="avatar avatar-member">我</view>
+</view>
+
+<view wx:else class="row row-left">
+  <view class="avatar avatar-butler">管</view>
+  <view class="bubble-col">
+    <view class="speaker">空间管家</view>
+    <view wx:if="{{reviewed}}" class="review-badge">
+      <t-icon name="check-circle" size="24rpx" color="#0f8a4b" />
+      <text>管家团队已审核</text>
+    </view>
+    <view wx:elif="{{pendingReview}}" class="review-badge pending">
+      <t-icon name="time" size="24rpx" color="#b25e00" />
+      <text>AI 草稿 · 待管家确认</text>
+    </view>
+    <view class="bubble bubble-butler">{{message.content}}</view>
+    <view wx:if="{{citations.length > 0}}" class="citations">
+      <view class="citations-title">引用来源</view>
+      <view
+        wx:for="{{citations}}"
+        wx:key="faq_id"
+        class="citation"
+        data-faq="{{item.faq_id}}"
+        data-title="{{item.title}}"
+        bindtap="onCitationTap"
+      >
+        <t-icon name="file" size="26rpx" color="#0052d9" />
+        <text class="citation-title">{{item.title}}</text>
+        <t-icon name="chevron-right" size="26rpx" color="#9aa0a8" />
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,13 @@
+page {
+  --td-brand-color: #0052d9;
+  --td-brand-color-light: #e8f0ff;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Helvetica, sans-serif;
+  background: #f4f5f7;
+  color: #1f2329;
+  font-size: 28rpx;
+}
+
+.page-safe-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}

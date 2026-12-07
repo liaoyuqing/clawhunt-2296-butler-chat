@@ -1,0 +1,69 @@
+.handoff-page {
+  min-height: 100vh;
+  padding: 28rpx 24rpx;
+  box-sizing: border-box;
+  background: #f4f5f7;
+  display: flex;
+  flex-direction: column;
+  gap: 28rpx;
+}
+
+.handoff-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 32rpx 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(16, 42, 92, 0.05);
+}
+
+.handoff-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1f2329;
+}
+
+.handoff-desc {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  line-height: 42rpx;
+  color: #5b626b;
+}
+
+.handoff-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  margin-top: 22rpx;
+  padding-top: 22rpx;
+  border-top: 1rpx solid #f0f2f5;
+}
+
+.label {
+  font-size: 24rpx;
+  color: #9aa0a8;
+}
+
+.value {
+  font-size: 26rpx;
+  color: #1f2329;
+  max-width: 70%;
+  word-break: break-all;
+  text-align: right;
+}
+
+.mono {
+  font-family: Menlo, monospace;
+}
+
+.handoff-tip {
+  margin-top: 24rpx;
+  font-size: 22rpx;
+  line-height: 34rpx;
+  color: #a4aab3;
+}
+
+.handoff-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}

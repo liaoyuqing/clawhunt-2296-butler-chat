@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "管家对话",
+  "usingComponents": {
+    "message-bubble": "/components/message-bubble/index"
+  },
+  "disableScroll": true
+}

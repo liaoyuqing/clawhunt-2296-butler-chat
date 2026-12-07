@@ -1,0 +1,23 @@
+<view class="handoff-page">
+  <view class="handoff-card">
+    <view class="handoff-title">转接管家团队</view>
+    <view class="handoff-desc">
+      管家团队会在工作日 9:00–18:00 内回复。转接时会带上本次对话记录，无需重复描述问题。
+    </view>
+    <view class="handoff-row">
+      <text class="label">来源</text>
+      <text class="value">{{source || "-"}}</text>
+    </view>
+    <view class="handoff-row">
+      <text class="label">会话 ID</text>
+      <text class="value mono">{{sessionId || "-"}}</text>
+    </view>
+    <view class="handoff-tip">
+      本页为转人工对接点：真实环境将调用 /api/v1/mini/butler/handoff 创建工单并排队。
+    </view>
+  </view>
+  <view class="handoff-actions">
+    <t-button theme="primary" block bindtap="onConfirm">确认转人工</t-button>
+    <t-button theme="light" variant="outline" block bindtap="onBack">返回对话</t-button>
+  </view>
+</view>

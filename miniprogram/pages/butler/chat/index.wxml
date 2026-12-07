@@ -1,0 +1,112 @@
+<view class="chat-page">
+  <view class="notice-bar">
+    <t-icon name="info-circle" size="32rpx" color="#0052d9" />
+    <text class="notice-text">管家回答来自已审核的空间资料；无法直接回答的问题由管家团队审核后回复</text>
+  </view>
+
+  <view wx:if="{{manualRefreshOnly}}" class="manual-bar">
+    <t-icon name="refresh" size="28rpx" color="#8b5a00" />
+    <text>连续对话已满 10 分钟，自动刷新已暂停，下拉可手动获取新消息</text>
+  </view>
+
+  <scroll-view
+    class="message-scroll"
+    scroll-y
+    scroll-into-view="{{scrollAnchor}}"
+    scroll-with-animation
+    refresher-enabled="{{manualRefreshOnly}}"
+    refresher-triggered="{{refreshing}}"
+    bindrefresherrefresh="onRefresh"
+  >
+    <view wx:if="{{loading}}" class="state-block">
+      <t-loading theme="circular" size="48rpx" />
+      <text class="state-text">正在为你创建会话…</text>
+    </view>
+
+    <view wx:elif="{{errorText}}" class="state-block">
+      <text class="state-text">{{errorText}}</text>
+    </view>
+
+    <block wx:else>
+      <view wx:if="{{hasMore}}" class="load-more" bindtap="onLoadMore">
+        <text wx:if="{{!loadingMore}}">查看更早的消息</text>
+        <text wx:else>加载中…</text>
+      </view>
+      <view wx:elif="{{messages.length > 0}}" class="load-more muted">没有更早的消息了</view>
+
+      <block wx:for="{{displayItems}}" wx:key="key">
+        <view wx:if="{{item.type === 'time'}}" class="time-divider">{{item.label}}</view>
+        <message-bubble
+          wx:else
+          message="{{item.message}}"
+          bind:citationtap="onCitationTap"
+          bind:retry="onRetry"
+        />
+      </block>
+
+      <view wx:if="{{waitingReply}}" class="typing-row">
+        <view class="typing-avatar">管</view>
+        <view class="typing-bubble">
+          <view class="dot"></view>
+          <view class="dot"></view>
+          <view class="dot"></view>
+        </view>
+        <text class="typing-text">管家正在查找资料…</text>
+      </view>
+
+      <view id="chat-bottom" class="chat-bottom"></view>
+    </block>
+  </scroll-view>
+
+  <view class="composer">
+    <scroll-view class="quick-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="quick-row">
+        <view
+          wx:for="{{quickQuestions}}"
+          wx:key="id"
+          class="quick-chip"
+          data-index="{{index}}"
+          bindtap="onQuickQuestion"
+        >
+          {{item.text}}
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="composer-meta">
+      <t-button
+        theme="light"
+        variant="outline"
+        size="small"
+        icon="service"
+        bindtap="onHandoff"
+      >转人工</t-button>
+      <text class="composer-hint">工作日 9:00–18:00 管家团队在线</text>
+    </view>
+
+    <view class="input-row">
+      <view class="input-wrap">
+        <textarea
+          class="chat-input"
+          value="{{inputValue}}"
+          maxlength="500"
+          auto-height
+          cursor-spacing="120"
+          placeholder="输入问题，1–500 字"
+          placeholder-class="input-placeholder"
+          bindinput="onInput"
+          confirm-type="send"
+          bindconfirm="onSend"
+        />
+        <text class="input-counter {{inputLength > 450 ? 'warn' : ''}}">{{inputLength}}/500</text>
+      </view>
+      <t-button
+        theme="primary"
+        size="medium"
+        class="send-btn"
+        disabled="{{!canSend}}"
+        bindtap="onSend"
+      >发送</t-button>
+    </view>
+  </view>
+</view>

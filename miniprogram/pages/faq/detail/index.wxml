@@ -1,0 +1,13 @@
+<view class="faq-page">
+  <view class="faq-card">
+    <view class="faq-tag">知识库 · 已审核</view>
+    <view class="faq-title">{{title}}</view>
+    <view class="faq-meta">来源：空间知识库{{updated ? ' · 更新于 ' + updated : ''}}</view>
+    <view class="faq-body">{{body}}</view>
+  </view>
+  <view class="faq-tip">
+    此页为 FAQ 详情对接点：真实环境由知识库工单提供 /api/v1/mini/faq/{id}，
+    本单以本地示例数据先行。
+  </view>
+  <t-button theme="primary" variant="outline" block bindtap="onBack">返回对话</t-button>
+</view>

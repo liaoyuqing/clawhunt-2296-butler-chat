@@ -1,0 +1,19 @@
+{
+  "name": "butler-chat-miniprogram",
+  "version": "1.0.0",
+  "private": true,
+  "description": "会员空间平台 · 管家对话页（微信原生 + TypeScript + TDesign）",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "tdesign-miniprogram": "^1.18.0"
+  },
+  "devDependencies": {
+    "@types/wechat-miniprogram": "^3.4.8",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.9"
+  }
+}
